@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { min-width: 320px; background: #07111d; }
+::selection { background: #a3ff5f; color: #07111d; }
+
+@layer components {
+  .eyebrow {
+    @apply mb-3 text-xs font-extrabold uppercase tracking-[.23em] text-neon;
+  }
+  .section-title {
+    @apply text-3xl font-extrabold tracking-tight sm:text-4xl;
+  }
+  .tag {
+    @apply rounded-md border border-line bg-panel2 px-3 py-2 text-xs text-slate-300;
+  }
+  .social-link {
+    @apply grid h-10 w-10 place-items-center rounded-lg border border-line text-slate-300 transition hover:border-neon hover:text-neon;
+  }
+  .form-label {
+    @apply mb-2 block text-xs font-semibold text-slate-300;
+  }
+  .form-field {
+    @apply w-full rounded-lg border border-[#24394b] bg-[#081421] px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-neon focus:ring-2 focus:ring-neon/10;
+  }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(135,164,184,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(135,164,184,.045) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.hero-image {
+  background-image:
+    linear-gradient(90deg, rgba(5,13,23,.94) 0%, rgba(5,13,23,.77) 43%, rgba(5,13,23,.25) 100%),
+    linear-gradient(0deg, #07111d 0%, transparent 30%),
+    url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=85');
+  background-size: cover;
+  background-position: center;
+}
+
+.project-image { transition: transform .5s ease; }
+.project-card:hover .project-image { transform: scale(1.045); }
+.nav-link { transition: color .2s ease, background .2s ease; }
+.nav-link:hover { color: #a3ff5f; }
+.nav-link.active { color: #a3ff5f; background: rgba(163,255,95,.08); border-color: rgba(163,255,95,.28); }
+.section-anchor { scroll-margin-top: 28px; }
+
+@media (max-width: 1023px) {
+  #sidebar { top: 61px; height: calc(100dvh - 61px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
