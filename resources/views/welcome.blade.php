@@ -91,12 +91,12 @@
     </head>
     <body>
         <main class="card">
-            <div class="badge">Latihan 4a · Setup Laravel &amp; MySQL</div>
+            <div class="badge">Latihan 5a · RESTful API GET Endpoints</div>
             <h1>Backend Laravel Berhasil Berjalan</h1>
             <p>
                 Halaman ini menandakan bahwa proyek Laravel pada studi kasus
                 <strong>Website Portofolio Mahasiswa</strong> telah aktif dan siap
-                dikembangkan ke tahap Migration, Seeder, dan RESTful API.
+                dikembangkan ke tahap integrasi Frontend.
             </p>
 
             <div class="info-grid">
@@ -120,14 +120,28 @@
             </div>
         </main>
 
-        <!-- Kartu identitas mahasiswa (Syarat Latihan 4a) -->
-        <div style="position:fixed; bottom:20px; right:20px; background:#1e40af; color:white; padding:16px 24px; border-radius:12px; font-family:sans-serif; font-size:14px; line-height:1.6; box-shadow:0 4px 20px rgba(0,0,0,0.3); z-index:9999;">
-            <strong>Identitas Pengembang</strong><br>
-            Nama &nbsp;: Alfian Eka Cahyo<br>
-            NIM &nbsp;&nbsp;&nbsp;: 24312006 <br>
-            Kelas &nbsp;: IF24Cx<br>
-            Status : Laravel {{ app()->version() }} Berjalan<br>
-            DB &nbsp;&nbsp;&nbsp;&nbsp;: {{ DB::connection()->getDatabaseName() }} Terhubung
+        <!-- Panel Status API Bukti Pengerjaan Latihan 5a -->
+        <div style="position:fixed; bottom:20px; right:20px; background:#0f172a; color:#f1f5f9; padding:20px 24px; border-radius:12px; font-family:monospace; box-shadow:0 4px 24px rgba(0,0,0,0.4); max-width:340px; font-size:13px; line-height:1.7; z-index:9999;">
+            <div style="color:#38bdf8; font-weight:bold; font-size:14px; margin-bottom:8px;">
+                API Status — Latihan 5a
+            </div>
+            <div><strong>Alfian Eka Cahyo</strong></div>
+            <div>NPM: <strong>24312006</strong></div>
+            <div>Laravel: <strong>{{ app()->version() }}</strong></div>
+            <hr style="border-color:#334155; margin:10px 0;">
+            <div style="color:#86efac; font-size:12px; font-weight:bold; margin-bottom:4px;">ENDPOINT AKTIF:</div>
+            @foreach([
+                '/api/portfolio/profile',
+                '/api/portfolio/skills',
+                '/api/portfolio/projects',
+                '/api/portfolio/experiences',
+                '/api/portfolio/certificates',
+            ] as $endpoint)
+                <div>
+                    <span style="color:#fbbf24;">GET</span>
+                    <a href="{{ url($endpoint) }}" target="_blank" style="color:#93c5fd; text-decoration:none;">{{ $endpoint }}</a>
+                </div>
+            @endforeach
         </div>
     </body>
 </html>
