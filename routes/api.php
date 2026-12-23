@@ -10,4 +10,8 @@ Route::prefix('portfolio')->group(function () {
     Route::get('/projects/{slug}', [PortfolioController::class, 'projectDetail']);
     Route::get('/experiences', [PortfolioController::class, 'experiences']);
     Route::get('/certificates', [PortfolioController::class, 'certificates']);
+
+    // Endpoint POST dengan Rate Limiting: maksimal 5 request per 1 menit per IP
+    Route::post('/messages', [PortfolioController::class, 'storeMessage'])
+        ->middleware('throttle:5,1');
 });

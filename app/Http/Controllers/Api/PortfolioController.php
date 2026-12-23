@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreMessageRequest;
 use App\Models\Certificate;
 use App\Models\Experience;
+use App\Models\Message;
 use App\Models\Profile;
 use App\Models\Project;
 use App\Models\Skill;
@@ -13,7 +15,8 @@ use Illuminate\Http\JsonResponse;
 /**
  * PortfolioController
  *
- * Menyajikan semua data portofolio publik melalui endpoint RESTful GET.
+ * Menyajikan semua data portofolio publik melalui endpoint RESTful GET
+ * dan menerima pesan kontak melalui endpoint POST.
  */
 class PortfolioController extends Controller
 {
@@ -184,5 +187,36 @@ class PortfolioController extends Controller
                 'description' => $cert->description,
             ]),
         ]);
+    }
+
+    /**
+     * POST /api/portfolio/messages
+     * Menerima dan memvalidasi pengiriman pesan kontak baru.
+     */
+    public function storeMessage(StoreMessageRequest $request): JsonResponse
+    {
+        $validatedData = $request->validated();
+
+        $cleanData = [
+            'sender_name' => strip_tags($validatedData['sender_name']),
+            'sender_email' => filter_var($validatedData['sender_email'], FILTER_SANITIZE_EMAIL),
+            'subject' => strip_tags($validatedData['subject']),
+            'body' => strip_tags($validatedData['body']),
+        ];
+
+        $message = Message::create($cleanData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Pesan Anda berhasil dikirim! Terima kasih telah menghubungi saya.',
+            'data' => [
+                'id' => $message->id,
+                'sender_name' => $message->sender_name,
+                'sender_email' => $message->sender_email,
+                'subject' => $message->subject,
+                'body' => $message->body,
+                'created_at' => $message->created_at->isoFormat('D MMMM Y, HH:mm'),
+            ],
+        ], 201);
     }
 }
