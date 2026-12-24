@@ -33,3 +33,15 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate --seed
 php artisan serve
+```
+
+## Bukti Pengujian Latihan 7
+
+### 1. Login & Token Sanctum di Local Storage
+![Login & Token Sanctum](docs/login-token.png)
+
+### 2. Dashboard Admin & Statistik Grafik
+![Dashboard Admin](docs/dashboard-admin.png)
+
+### 3. Notifikasi Berhasil Hapus Proyek
+![Hapus Proyek](docs/hapus-proyek.png)
