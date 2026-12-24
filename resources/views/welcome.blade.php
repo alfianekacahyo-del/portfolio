@@ -1,147 +1,108 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ config('app.name', 'Portofolio Web') }} - Laravel</title>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfian Eka Cahyo — Website Portofolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
-
-        <style>
-            * {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-            }
-            body {
-                font-family: 'Instrument Sans', sans-serif;
-                background-color: #f8fafc;
-                color: #0f172a;
-                min-height: 100vh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 24px;
-            }
-            .card {
-                background: #ffffff;
-                max-width: 680px;
-                width: 100%;
-                padding: 40px;
-                border-radius: 16px;
-                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-                border: 1px solid #e2e8f0;
-            }
-            .badge {
-                display: inline-block;
-                background: #dbeafe;
-                color: #1e40af;
-                font-size: 13px;
-                font-weight: 600;
-                padding: 6px 12px;
-                border-radius: 9999px;
-                margin-bottom: 16px;
-            }
-            h1 {
-                font-size: 28px;
-                font-weight: 700;
-                color: #0f172a;
-                margin-bottom: 12px;
-            }
-            p {
-                color: #475569;
-                line-height: 1.6;
-                margin-bottom: 24px;
-            }
-            .info-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-                gap: 16px;
-                margin-bottom: 24px;
-            }
-            .info-box {
-                background: #f1f5f9;
-                padding: 16px;
-                border-radius: 10px;
-            }
-            .info-box span {
-                display: block;
-                font-size: 12px;
-                color: #64748b;
-                margin-bottom: 4px;
-            }
-            .info-box strong {
-                font-size: 15px;
-                color: #0f172a;
-            }
-            .links a {
-                display: inline-block;
-                margin-right: 12px;
-                color: #1e40af;
-                font-weight: 600;
-                font-size: 14px;
-                text-decoration: none;
-            }
-            .links a:hover {
-                text-decoration: underline;
-            }
-        </style>
-    </head>
-    <body>
-        <main class="card">
-            <div class="badge">Latihan 5a · RESTful API GET Endpoints</div>
-            <h1>Backend Laravel Berhasil Berjalan</h1>
-            <p>
-                Halaman ini menandakan bahwa proyek Laravel pada studi kasus
-                <strong>Website Portofolio Mahasiswa</strong> telah aktif dan siap
-                dikembangkan ke tahap integrasi Frontend.
-            </p>
-
-            <div class="info-grid">
-                <div class="info-box">
-                    <span>Versi Laravel</span>
-                    <strong>{{ app()->version() }}</strong>
-                </div>
-                <div class="info-box">
-                    <span>Versi PHP</span>
-                    <strong>{{ PHP_VERSION }}</strong>
-                </div>
-                <div class="info-box">
-                    <span>Database Aktif</span>
-                    <strong>{{ DB::connection()->getDatabaseName() }}</strong>
-                </div>
-            </div>
-
-            <div class="links">
-                <a href="https://laravel.com/docs" target="_blank">Dokumentasi Laravel →</a>
-                <a href="http://localhost/phpmyadmin" target="_blank">Buka phpMyAdmin →</a>
-            </div>
-        </main>
-
-        <!-- Panel Status API Bukti Pengerjaan Latihan 5a -->
-        <div style="position:fixed; bottom:20px; right:20px; background:#0f172a; color:#f1f5f9; padding:20px 24px; border-radius:12px; font-family:monospace; box-shadow:0 4px 24px rgba(0,0,0,0.4); max-width:340px; font-size:13px; line-height:1.7; z-index:9999;">
-            <div style="color:#38bdf8; font-weight:bold; font-size:14px; margin-bottom:8px;">
-                API Status — Latihan 5a
-            </div>
-            <div><strong>Alfian Eka Cahyo</strong></div>
-            <div>NPM: <strong>24312006</strong></div>
-            <div>Laravel: <strong>{{ app()->version() }}</strong></div>
-            <hr style="border-color:#334155; margin:10px 0;">
-            <div style="color:#86efac; font-size:12px; font-weight:bold; margin-bottom:4px;">ENDPOINT AKTIF:</div>
-            @foreach([
-                '/api/portfolio/profile',
-                '/api/portfolio/skills',
-                '/api/portfolio/projects',
-                '/api/portfolio/experiences',
-                '/api/portfolio/certificates',
-            ] as $endpoint)
-                <div>
-                    <span style="color:#fbbf24;">GET</span>
-                    <a href="{{ url($endpoint) }}" target="_blank" style="color:#93c5fd; text-decoration:none;">{{ $endpoint }}</a>
-                </div>
-            @endforeach
+    <!-- Hero -->
+    <header class="bg-white border-b border-slate-200 py-14">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <span class="inline-block bg-indigo-50 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                Latihan 6 · Integrasi Asynchronous Fetch API
+            </span>
+            <h1 class="text-4xl font-extrabold text-slate-900 mb-2">Alfian Eka Cahyo</h1>
+            <p class="text-slate-600 text-base">Informatics Student | Aspiring Web Developer · NPM 24312006</p>
+            <div id="github-stats-container" class="mt-6 flex items-center justify-center gap-4"></div>
         </div>
-    </body>
+    </header>
+
+    <!-- Skills + Chart.js -->
+    <section id="skills" class="py-14">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-slate-800 text-center mb-8">Keahlian & Teknologi</h2>
+            <div id="skills-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+
+            <div class="max-w-xs mx-auto mt-10 bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                <h3 class="text-sm font-bold text-slate-700 text-center mb-3">Sebaran Bidang Keahlian</h3>
+                <canvas id="skills-chart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects + Search -->
+    <section id="projects" class="py-14 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
+                <h2 class="text-2xl font-bold text-slate-800">Koleksi Proyek</h2>
+                <input type="text" id="search-project" placeholder="Cari nama proyek atau teknologi..."
+                    class="px-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none w-full sm:w-72">
+            </div>
+            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="py-14">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-slate-800 text-center mb-8">Sertifikasi & Penghargaan</h2>
+            <div id="certificates-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-14 bg-white border-t border-slate-200">
+        <div class="max-w-xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-slate-800 text-center mb-2">Hubungi Saya</h2>
+            <p class="text-slate-600 text-center text-sm mb-8">Punya tawaran proyek atau ingin berdiskusi? Tinggalkan pesan di bawah ini.</p>
+
+            <div id="toast-notification" class="hidden mb-6 p-4 rounded-xl text-sm font-medium transition-all duration-300"></div>
+
+            <form id="contact-form" class="space-y-5">
+                <div>
+                    <label for="sender_name" class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+                    <input type="text" id="sender_name" name="sender_name" placeholder="Contoh: Budi Pratama"
+                        class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    <p id="error-sender_name" class="text-xs text-red-500 mt-1 hidden"></p>
+                </div>
+
+                <div>
+                    <label for="sender_email" class="block text-sm font-semibold text-slate-700 mb-1">Alamat Email *</label>
+                    <input type="email" id="sender_email" name="sender_email" placeholder="budi@example.com"
+                        class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    <p id="error-sender_email" class="text-xs text-red-500 mt-1 hidden"></p>
+                </div>
+
+                <div>
+                    <label for="subject" class="block text-sm font-semibold text-slate-700 mb-1">Subjek / Topik *</label>
+                    <input type="text" id="subject" name="subject" placeholder="Contoh: Tawaran Proyek Web Freelance"
+                        class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    <p id="error-subject" class="text-xs text-red-500 mt-1 hidden"></p>
+                </div>
+
+                <div>
+                    <label for="body" class="block text-sm font-semibold text-slate-700 mb-1">Isi Pesan *</label>
+                    <textarea id="body" name="body" rows="4" placeholder="Tuliskan detail pesan atau pertanyaanmu di sini..."
+                        class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+                    <p id="error-body" class="text-xs text-red-500 mt-1 hidden"></p>
+                </div>
+
+                <button type="submit" id="btn-submit-message"
+                    class="w-full py-3 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 disabled:bg-indigo-400 disabled:cursor-not-allowed">
+                    <span id="btn-text">Kirim Pesan Sekarang</span>
+                    <svg id="btn-spinner" class="animate-spin h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ asset('js/portfolio.js') }}"></script>
+</body>
 </html>

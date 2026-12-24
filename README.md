@@ -1,4 +1,4 @@
-# Latihan 4a — Setup Laravel & Konfigurasi Database MySQL
+# Latihan 6 — Integrasi Frontend & Backend dengan Asynchronous Fetch API
 
 Studi Kasus: **Website Portofolio Mahasiswa**
 
@@ -6,28 +6,26 @@ Studi Kasus: **Website Portofolio Mahasiswa**
 - **Nama:** Alfian Eka Cahyo
 - **NIM/NPM:** 24312006
 - **Kelas:** IF24Cx
-- **Branch:** `Lat-4a_SetupLaravel`
+- **Branch:** `Lat-6_FetchIntegrasi`
 
-## Bukti Tampilan Halaman Welcome & Koneksi Database
-![Screenshot Halaman Welcome Laravel](screenshot-welcome.png)
+## Teknologi yang Digunakan
+- **PHP:** `8.2.30`
+- **Laravel:** `12.78.0`
+- **Database:** MySQL (via XAMPP) — `portofolio_web`
+- **Frontend:** Tailwind CSS, Vanilla JS (ES6+ Fetch API), & Chart.js
+- **API Eksternal:** GitHub REST API (`https://api.github.com/users/alfianekacahyo-del`)
 
-## Versi Teknologi & Alasan Pemilihan
-- **PHP `8.2.30`:** Dipilih karena stabil, didukung penuh oleh XAMPP yang terpasang, dan kompatibel dengan seluruh package Laravel.
-- **Laravel `12.78.0`:** Dipilih sebagai versi modern dengan struktur folder yang ramping (`app/` lebih bersih) dan konfigurasi yang ringkas.
-- **Database:** MySQL (via XAMPP) dengan nama database aktif `portofolio_web`.
+## Fitur Utama yang Diimplementasikan
+1. **Dynamic Rendering (GET):** Menampilkan daftar *Skills*, *Projects*, dan *Certificates* dari database secara asinkron tanpa reload halaman.
+2. **Loading Skeleton:** Animasi *shimmer* (`animate-pulse`) saat data sedang dimuat dari server.
+3. **Debounced Live Search:** Pencarian proyek instan di sisi klien dengan jeda *debounce* 350ms.
+4. **Contact Form (POST):** Pengiriman pesan ke `POST /api/portfolio/messages` dengan *loading spinner*, penanganan error validasi **422** secara *inline*, proteksi *rate limiting* (**429**), dan toast notifikasi sukses **201**.
+5. **Integrasi Eksternal & Visualisasi:** Widget statistik profil GitHub dan *Doughnut Chart* sebaran keahlian dengan Chart.js.
 
-## Struktur Folder Penting Laravel
-1. **`app/`** — Menyimpan inti logika aplikasi, termasuk folder `Models/` (representasi tabel database) dan `Http/Controllers/` (pengatur logika request).
-2. **`bootstrap/`** — Pusat inisialisasi (*bootstrapping*) aplikasi, termasuk konfigurasi routing, middleware, dan exception handling di `bootstrap/app.php`.
-3. **`config/`** — Menyimpan seluruh file konfigurasi aplikasi (database, session, mail, cache, dll.).
-4. **`database/`** — Berisi folder `migrations/` (skema tabel), `seeders/` (data awal), dan `factories/` (data dummy).
-5. **`resources/views/`** — Tempat menyimpan file template tampilan Blade (seperti `welcome.blade.php`).
-6. **`routes/`** — Tempat mendefinisikan rute URL aplikasi (`web.php` untuk halaman web).
-
-## Perintah Artisan yang Digunakan
-1. **`php artisan serve`** — Menjalankan server pengembangan lokal di `http://127.0.0.1:8000`.
-2. **`php artisan migrate`** — Menjalankan file migrasi untuk membuat tabel di database MySQL.
-3. **`php artisan migrate:status`** — Memeriksa status migrasi yang sudah dijalankan (`Ran`) atau belum (`Pending`).
-4. **`php artisan config:clear`** — Membersihkan cache konfigurasi agar perubahan di file `.env` langsung terbaca.
-5. **`php artisan route:list`** — Menampilkan daftar seluruh route yang terdaftar di aplikasi.
-6. **`php artisan tinker`** — Masuk ke shell interaktif PHP/Laravel untuk menguji koneksi database atau kode secara cepat.
+## Cara Menjalankan Proyek (Untuk Penguji)
+```powershell
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
